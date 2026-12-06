@@ -32,7 +32,7 @@ class JsonFieldsTest {
 
     @Test
     fun `anything that is not a whole number gives the default, not an exception`() {
-        val odd = listOf("\"\\\"542\"", "\"\"", "\"-\"", "\"1e3\"", "\"12abc\"", "1.5", "true", "null", "[1]", "{}")
+        val odd = listOf(""""\"542"""", "\"\"", "\"-\"", "\"1e3\"", "\"12abc\"", "1.5", "true", "null", "[1]", "{}")
 
         odd.forEach { value ->
             val fields = parse("""{"n": $value}""")

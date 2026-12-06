@@ -62,7 +62,7 @@ class GraphPathTest {
             "elsewhere.example/cgi-bin/",
             "/cgi-bin/@elsewhere.example/",
             "/\\elsewhere.example/",
-            "\\\\elsewhere.example\\cgi-bin",
+            """\\elsewhere.example\cgi-bin""",
             "/cgi-bin/:8080/",
         ).forEach { text ->
             assertFalse(text, GraphPath.isValid(text))

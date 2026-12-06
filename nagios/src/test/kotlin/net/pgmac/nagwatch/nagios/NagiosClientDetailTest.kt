@@ -130,8 +130,8 @@ class NagiosClientDetailTest {
     @Test
     fun `a very long comment history is capped`() {
         val many = (1..NagiosClient.MAX_ANNOTATIONS + 50).joinToString(",") { id ->
-            "\"$id\": {\"comment_id\": $id, \"host_name\": \"web01\", " +
-                "\"entry_type\": \"acknowledgement\", \"entry_time\": ${id}000}"
+            """"$id": {"comment_id": $id, "host_name": "web01", """ +
+                """"entry_type": "acknowledgement", "entry_time": ${id}000}"""
         }
         server.respond { ok("""{"result": {"type_code": 0}, "data": {"commentlist": {$many}}}""") }
 
