@@ -48,7 +48,7 @@ class FuzzCorpusTest {
             "[".repeat(100_000).toByteArray(),
             "{\"a\":".repeat(20_000).toByteArray(),
             "\"\\u".toByteArray(),
-            "{\"result\":{\"type_code\":99999999999999999999}}".toByteArray(),
+            """{"result":{"type_code":99999999999999999999}}""".toByteArray(),
         )
         awkward.forEach { input -> FuzzCorpus.entryPoints.forEach { (_, entry) -> entry(input) } }
     }

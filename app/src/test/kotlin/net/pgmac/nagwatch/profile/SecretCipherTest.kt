@@ -24,7 +24,7 @@ class SecretCipherTest {
 
     @Test
     fun `a secret survives a round trip`() {
-        val secret = "correct horse battery staple ✓ \"quoted\" \n newline"
+        val secret = """correct horse battery staple ✓ "quoted" ${"\n"} newline"""
 
         assertEquals(secret, cipher.decrypt(cipher.encrypt(secret)))
     }
