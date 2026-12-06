@@ -44,7 +44,7 @@ floorJackson = "2.23.0"
 floorJdom2 = "2.0.6.1"
 floorJose4j = "0.9.7"
 floorLogback = "1.6.8"
-floorPlexusUtils = "3.6.4"
+floorPlexusUtils = "3.7.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
