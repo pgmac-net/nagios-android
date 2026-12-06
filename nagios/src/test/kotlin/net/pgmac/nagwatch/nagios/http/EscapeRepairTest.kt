@@ -107,7 +107,7 @@ class EscapeRepairTest {
 
     @Test
     fun `growth is capped whatever the body, and the result is still valid JSON`() {
-        val body = "{\"a\":\"" + (backslash + "a").repeat(3 * MAX_REPAIRS) + "\"}"
+        val body = """{"a":"""" + (backslash + "a").repeat(3 * MAX_REPAIRS) + "\"}"
 
         val repaired = repair(body)
 
@@ -129,7 +129,7 @@ class EscapeRepairTest {
 
     @Test
     fun `a body over the allowance is still read, not refused`() {
-        val body = "{\"result\":{\"type_code\":0},\"data\":{\"a\":\"x\"}}"
+        val body = """{"result":{"type_code":0},"data":{"a":"x"}}"""
             .replace("x", (backslash + "a").repeat(MAX_REPAIRS + 1))
 
         val result = interpretResponseBody(json, body)
