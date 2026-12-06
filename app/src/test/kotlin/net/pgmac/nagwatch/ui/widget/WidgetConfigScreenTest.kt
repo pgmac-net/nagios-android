@@ -67,7 +67,7 @@ class WidgetConfigScreenTest {
         composeRule.onNodeWithTag(WidgetConfigTags.profile(1)).performClick()
 
         composeRule.onNodeWithTag(WidgetConfigTags.OPACITY).performScrollTo()
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(40f) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(40f) }
         composeRule.onNodeWithTag(WidgetConfigTags.OPACITY_LABEL).assertTextEquals("Background: 40%")
         composeRule.onNodeWithTag(WidgetConfigTags.PREVIEW).assertExists()
         composeRule.onNodeWithTag(WidgetConfigTags.SAVE).performScrollTo().performClick()
@@ -80,7 +80,7 @@ class WidgetConfigScreenTest {
         show(listOf(profile(1, "Home")))
 
         composeRule.onNodeWithTag(WidgetConfigTags.OPACITY).performScrollTo()
-            .performSemanticsAction(SemanticsActions.SetProgress) { it(42f) }
+            .performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(42f) }
 
         composeRule.onNodeWithTag(WidgetConfigTags.OPACITY_LABEL).assertTextEquals("Background: 40%")
     }
