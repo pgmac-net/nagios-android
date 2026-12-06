@@ -9,7 +9,7 @@ hilt = "2.60.1"
 composeBom = "2026.11.01"
 activityCompose = "1.13.0"
 coreKtx = "1.19.1"
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.7"
 ktlintGradle = "14.2.0"
 ktlint = "1.8.0"
 licensee = "1.14.1"
@@ -84,6 +84,9 @@ hilt-lifecycle-viewmodel-compose = { module = "androidx.hilt:hilt-lifecycle-view
 
 # Fuzzing. Test-only: neither is in the APK. See docs/development.md, "Fuzzing".
 jazzer = { module = "com.code-intelligence:jazzer", version.ref = "jazzer" }
+# Not a dependency of the app: the Hilt processor reads Kotlin metadata with this library, and
+# it must be able to read what the Kotlin compiler writes, so it follows the "kotlin" version.
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin" }
 
 # Gradle plugins: not dependencies of the app. build-logic compiles against them; the build
 # applies them by id, at the versions in [plugins] below.
