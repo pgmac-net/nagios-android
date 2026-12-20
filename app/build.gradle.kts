@@ -169,6 +169,11 @@ dependencies {
         // Security floor (docs/development.md): the Hilt and Room processors ask for a
         // Guava with a known vulnerability. Build-time only; nothing here is in the APK.
         ksp(libs.floor.guava) { because("security floor: the processor asks for a version with a known vulnerability") }
+        // Hilt pins an older kotlin-metadata-jvm, which refuses metadata from a newer Kotlin
+        // compiler ("maximum supported version is ..."). Keep it at the compiler's version.
+        ksp(libs.kotlin.metadata.jvm) {
+            because("the Hilt processor must read the metadata this Kotlin version writes")
+        }
     }
 
     debugImplementation(libs.compose.ui.tooling)

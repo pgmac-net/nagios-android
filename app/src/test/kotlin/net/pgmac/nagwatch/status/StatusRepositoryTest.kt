@@ -212,7 +212,7 @@ class StatusRepositoryTest {
         yield()
         assertTrue(repo.statuses.value[id]?.refreshing == true)
         job.cancel()
-        runCatching { job.await() }
+        val _ = runCatching { job.await() }
 
         assertFalse(repo.statuses.value[id]?.refreshing == true)
         StatusRepository(profiles, provider(client), cache, clock).refresh(id)
