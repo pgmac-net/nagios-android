@@ -43,7 +43,7 @@ floorHttpclient = "4.5.14"
 floorJackson = "2.23.1"
 floorJdom2 = "2.0.6.1"
 floorJose4j = "0.9.7"
-floorLogback = "1.6.8"
+floorLogback = "1.6.10"
 floorPlexusUtils = "3.7.0"
 
 [libraries]
